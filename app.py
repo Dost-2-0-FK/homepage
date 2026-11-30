@@ -32,6 +32,7 @@ MSG_USED = "E-Mail already registered!"
 MSG_CONFIRM = "We've sent you a login code via mail."
 MSG_ERROR = "Unknown Error. We're sorry!"
 MSG_DELETED = "we successfully deleted you from our system."
+MSG_REGISTRATION_CLOSED = "Die Anmeldung ist vorübergehend geschlossen."
 mail = Mailer()
 
 comm = Comm()
@@ -98,6 +99,7 @@ def get_user_from_key(key: str) -> CommUser|None:
     return comm_user
 
 app = Flask(__name__)
+app.config["REGISTRATION_OPEN"] = os.getenv("REGISTRATION_OPEN", "false").strip().lower() in {"1", "true", "yes", "on"}
 app.jinja_env.globals.update(print_list=print_list)
 app.jinja_env.globals.update(print_connections=print_connections)
 app.jinja_env.globals.update(get_user_from_key=get_user_from_key)
@@ -130,7 +132,12 @@ def format_underscore_markup(text):
 
 @app.route("/")
 def main(): 
-    return render_template("index.html", msg=request.args.get("msg"))
+    return render_template(
+        "index.html",
+        msg=request.args.get("msg"),
+        registration_open=app.config["REGISTRATION_OPEN"],
+        registration_closed_message=MSG_REGISTRATION_CLOSED,
+    )
 
 @app.route("/entry/<key>")
 def entry(key: str): 
@@ -485,6 +492,8 @@ def reservieren():
     error_msg = ""
 
     def handle_registration(access: str) -> str: 
+        if not app.config["REGISTRATION_OPEN"]:
+            return MSG_REGISTRATION_CLOSED
         if umanger.email_exists(access): 
             return MSG_USED
         key = __create_id()

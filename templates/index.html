@@ -29,11 +29,17 @@ findet eine gemeinsame Reflexionsrunde statt. Wir freuen uns!</p>
 <p style="color: #452101">{% if msg %} 
   {{msg}}
 {% endif %}</p>
+{% if registration_open %}
 <p class="small">
   <i>After entering your E-Mail to register, you will receive an entry code to
   login (it may take up to 5 minutes for the E-Mail to arrive and it might have
   been sent to the SPAM folder. You may want to search for registration@dost-2-0-fk.art).</i>
 </p>
+{% else %}
+<p role="status"><strong>{{ registration_closed_message }}</strong></p>
+<p class="small">Wenn du bereits angemeldet bist, kannst du dich weiterhin mit deinem
+  Entry-Code einloggen oder ihn dir über „resend key“ erneut per E-Mail zusenden lassen.</p>
+{% endif %}
 <form action="/access" method="post">
   {% set label="E-Mail // Entry-Code" %}
   {% set field="access" %}
@@ -41,7 +47,7 @@ findet eine gemeinsame Reflexionsrunde statt. Wir freuen uns!</p>
   {% include "forms/input.html" %}
   <br>
 
-  {% set label="signin//-up" %}
+  {% set label="signin//-up" if registration_open else "sign in" %}
   {% set type="submit" %}
   {% set onclick="" %}
   {% include "forms/button.html" %}
@@ -102,5 +108,12 @@ findet eine gemeinsame Reflexionsrunde statt. Wir freuen uns!</p>
   fünfzehn-komma-drei Jahre nach den Reformen der größte Krieg der
   Menschheit ausbrach.</p>
 </div>
+
+<footer class="funding">
+  <img class="funding-logo"
+       src="{{ url_for('static', filename='images/LZ-Logos_Webseite/LZ_Logo_H_GF_RGB.png') }}"
+       width="2300" height="658"
+       alt="Gefördert durch die Berliner Landeszentrale für politische Bildung">
+</footer>
 
 {% endblock %}

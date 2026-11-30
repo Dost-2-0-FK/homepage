@@ -91,6 +91,18 @@ a:active {
   font-size: 14px;
 }
 
+.funding {
+  margin-top: 3em;
+}
+
+.funding-logo {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+
 select {
   background: rgba(13, 13, 13, 0.7);
   color: #e5e5e5; 

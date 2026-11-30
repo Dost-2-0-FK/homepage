@@ -40,6 +40,10 @@ source .venv/bin/activate
 python3 app.py
 ```
 
+New registrations are temporarily closed by default. Existing entry codes and
+the "resend key" function remain available. To reopen registration, set
+`REGISTRATION_OPEN=true` in `.env` and restart the app.
+
 ### Server setup 
 In the `.env` use something similar to this: 
 ```
